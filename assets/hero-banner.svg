@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 180" width="900" height="180">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d1a"/>
+      <stop offset="50%" stop-color="#111936"/>
+      <stop offset="100%" stop-color="#190e2f"/>
+    </linearGradient>
+    <linearGradient id="pulseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f5d4" stop-opacity="0.1"/>
+      <stop offset="40%" stop-color="#00f5d4" stop-opacity="0.95"/>
+      <stop offset="70%" stop-color="#00bbf9" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#f72585" stop-opacity="0.95"/>
+    </linearGradient>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#00f5d4" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="180" rx="16" fill="url(#bgGrad)"/>
+  <rect width="900" height="180" rx="16" fill="url(#grid)"/>
+  <circle cx="810" cy="35" r="70" fill="#f72585" fill-opacity="0.12"/>
+  <circle cx="110" cy="150" r="85" fill="#00f5d4" fill-opacity="0.1"/>
+  <path d="M0,125 L260,125 L285,95 L310,148 L340,55 L368,155 L395,90 L415,125 L900,125" fill="none" stroke="url(#pulseGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="340" cy="55" r="4.5" fill="#00f5d4"/>
+  <circle cx="368" cy="155" r="4.5" fill="#f72585"/>
+  <g transform="translate(760, 48)">
+    <polygon points="40,0 75,20 75,60 40,80 5,60 5,20" fill="none" stroke="#00bbf9" stroke-width="2" stroke-opacity="0.7"/>
+    <polygon points="40,12 64,26 64,54 40,68 16,54 16,26" fill="none" stroke="#f72585" stroke-width="1.5" stroke-opacity="0.85"/>
+    <circle cx="40" cy="40" r="6" fill="#00f5d4"/>
+  </g>
+</svg>

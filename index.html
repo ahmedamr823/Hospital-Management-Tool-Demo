@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediCore Neon Ops — Hospital Management & Scheduling System</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/logo.svg" alt="MediCore Logo" class="brand-logo" />
+      <div class="brand-text">
+        <span>MediCore Local Ops</span>
+        <small class="brand-sub">NEON COMMAND // OFFLINE WORKBOOK ENGINE</small>
+      </div>
+    </div>
+    <div id="topbar-controls" class="topbar-actions hidden">
+      <span id="session-badge" class="badge"></span>
+      <span id="unsaved-indicator" class="warn-text hidden">● Unsaved browser changes</span>
+      <label class="btn btn-secondary">
+        ↑ Import .xlsx
+        <input id="excel-import-input" type="file" accept=".xlsx,.xls" hidden />
+      </label>
+      <button id="export-excel-btn" class="btn btn-primary" type="button">↓ Export Hospital_Database.xlsx</button>
+      <button id="logout-btn" class="btn btn-ghost" type="button">Logout</button>
+    </div>
+  </header>
+
+  <div id="global-alert" class="alert hidden" role="alert"></div>
+
+  <main id="app-root" class="container">
+    <!-- Role Selector -->
+    <section id="role-screen" class="card hero-card">
+      <div class="hero-visual">
+        <img src="assets/hero-banner.svg" alt="Telemetry Pulse Banner" class="hero-banner-img" />
+        <div class="hero-overlay">
+          <span class="cyber-kicker">SYSTEM STATUS: ONLINE // 10 WORKSHEETS READY</span>
+          <h1>Select Login Role</h1>
+          <p class="muted">Demo local session only. Export <code>Hospital_Database.xlsx</code> to save changes to disk.</p>
+        </div>
+      </div>
+
+      <div class="role-grid">
+        <button class="role-card" data-role="Patient" type="button">
+          <div class="role-card-head">
+            <img src="assets/role-patient.svg" alt="" class="role-icon" />
+            <span class="role-tag">PORTAL 01</span>
+          </div>
+          <strong>Patient Login</strong>
+          <span>Queue position, estimated wait &amp; care updates</span>
+        </button>
+
+        <button class="role-card" data-role="Doctor" type="button">
+          <div class="role-card-head">
+            <img src="assets/role-doctor.svg" alt="" class="role-icon" />
+            <span class="role-tag">PORTAL 02</span>
+          </div>
+          <strong>Doctor Login</strong>
+          <span>Schedule, conflict checks &amp; patient notes</span>
+        </button>
+
+        <button class="role-card" data-role="Management" type="button">
+          <div class="role-card-head">
+            <img src="assets/role-management.svg" alt="" class="role-icon" />
+            <span class="role-tag">PORTAL 03</span>
+          </div>
+          <strong>Management Login</strong>
+          <span>Rooms, beds, priority queue &amp; workbook tools</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Role Login Form -->
+    <section id="login-screen" class="card login-card hidden">
+      <button id="back-to-roles-btn" class="btn btn-ghost" type="button">← Back to Portals</button>
+      <div class="login-header">
+        <img src="assets/logo.svg" alt="" class="login-emblem" />
+        <div>
+          <span class="cyber-kicker">AUTHENTICATION GATEWAY</span>
+          <h2 id="login-title">Login</h2>
+        </div>
+      </div>
+      <form id="login-form" class="form-stack">
+        <label>
+          Username
+          <input id="login-username" type="text" placeholder="Enter operator ID..." required autocomplete="username" />
+        </label>
+        <label>
+          Password
+          <input id="login-password" type="password" placeholder="••••••••" required autocomplete="current-password" />
+        </label>
+        <button class="btn btn-primary" type="submit">Initialize Session →</button>
+      </form>
+      <div class="demo-credentials">
+        <p class="muted small">Demo accounts: <code>pat1 / 123</code>, <code>doc1 / 123</code>, <code>admin / 123</code></p>
+      </div>
+    </section>
+
+    <!-- Role Workspace -->
+    <section id="workspace" class="hidden"></section>
+  </main>
+
+  <script src="database.js"></script>
+  <script src="scheduling.js"></script>
+  <script src="notifications.js"></script>
+  <script src="auth.js"></script>
+  <script src="patient.js"></script>
+  <script src="doctor.js"></script>
+  <script src="management.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
